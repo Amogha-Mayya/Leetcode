@@ -1,33 +1,33 @@
 class Solution {
 public:
     int evalRPN(vector<string>& tokens) {
-        stack<int>st;
-        int x = 0, y = 0;
-        for(auto i:tokens){
-            if(i == "+"){
-                x = st.top(); st.pop();
-                y = st.top(); st.pop();
-                st.push(x + y);
+        stack<string>st;
+        for(string ch : tokens){
+            int a = 0, b = 0;
+            if(ch == "+"){
+                a = stoi(st.top()); st.pop();
+                b = stoi(st.top()); st.pop();
+                st.push(to_string(a + b));
             }
-            else if(i == "*"){
-                x = st.top(); st.pop();
-                y = st.top(); st.pop();
-                st.push(x * y);
+            else if(ch == "/"){
+                a = stoi(st.top()); st.pop();
+                b = stoi(st.top()); st.pop();
+                st.push(to_string(b / a));
             }
-            else if(i == "/"){
-                x = st.top(); st.pop();
-                y = st.top(); st.pop();
-                st.push(y / x);
+            else if(ch == "*"){
+                a = stoi(st.top()); st.pop();
+                b = stoi(st.top()); st.pop();
+                st.push(to_string(a * b));
             }
-            else if(i == "-"){
-                x = st.top(); st.pop();
-                y = st.top(); st.pop();
-                st.push(y - x);
+            else if(ch == "-"){
+                a = stoi(st.top()); st.pop();
+                b = stoi(st.top()); st.pop();
+                st.push(to_string(b - a));
             }
             else{
-                st.push(stoi(i));
+                st.push(ch);
             }
         }
-        return st.top();
+        return stoi(st.top());
     }
 };
